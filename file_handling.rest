@@ -1,0 +1,14 @@
+======================
+File Handling
+======================
+
+File Loading
+============
+
+FrameworkApplication.load_file(dialog.path) calls FileGuess with the URI and attempts to classify it into a MIME type and document using the FrameworkApplication.guess_document method.  This method uses the traits service "omnivore.file_type.i_file_recognizer.IFileRecognizerDriver" to try to recognize the file. The registered recognizers are looped over and the best match is chosen. Recognizers may have a load method to return a special subclass of Document, or if no special type is required the default document type from FrameworkApplication.document_class is used.
+
+For Omnivore8bit, the load method creates a SegmentedDocument and uses atrcopy to parse the raw data into segments using the best match in the set of atrcopy parsers. It also tries to see if there is any builtin support for known file types (like Jumpman levels or Getaway! maps) and populates the document with additional data (like additional user segments, colors, fonts, etc.).
+
+Once the document is created, FrameworkApplication.load_file tries to guess the best task with which to edit it, either an existing task or creating a new window for a new task. Either way, it calls Task.new(document) to show the document in a task window.
+
+
