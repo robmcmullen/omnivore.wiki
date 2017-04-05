@@ -11,4 +11,8 @@ For Omnivore8bit, the load method creates a SegmentedDocument and uses atrcopy t
 
 Once the document is created, FrameworkApplication.load_file tries to guess the best task with which to edit it, either an existing task or creating a new window for a new task. Either way, it calls Task.new(document) to show the document in a task window.
 
+Each task can load documents differently if required, but normally the base FrameworkTask will call editor.init_extra_metadata(document) to set up any extra metadata, and then calls editor.view_document(document) to start the process of actually showing the document on screen.
 
+The call to FrameworkEditor.init_extra_metadata deals in dictionaries containing extra metadata that can be applied to the editor or the document. It calls FrameworkEditor.load_builtin_extra_metadata to see if there is anything built-in and known about the document. A dictionary is the result (it may be empty) and FrameworkEditor.process_extra_metadata is called with that dictionary. This method won't look at any other file; that is that doesn't need another file for information.
+
+The method FrameworkEditor.load_filesytem_extra_metadata is used to find any extra information from a supporting file, the ``.omnivore`` file in the case of Omnivore8bit. The resulting dictionary is passed through FrameworkEditor.process_extra_metadata again, and any new information can be pulled out for the task's use.
