@@ -9,7 +9,7 @@ FrameworkApplication.load_file(dialog.path) calls FileGuess with the URI and att
 
 For Omnivore8bit, the load method creates a SegmentedDocument and uses atrcopy to parse the raw data into segments using the best match in the set of atrcopy parsers. It also tries to see if there is any builtin support for known file types (like Jumpman levels or Getaway! maps) and populates the document with additional data (like additional user segments, colors, fonts, etc.).
 
-Once the document is created, FrameworkApplication.load_file tries to guess the best task with which to edit it, either an existing task or creating a new window for a new task. Either way, it calls Task.new(document) to show the document in a task window.
+Once the document is created, FrameworkApplication.load_file tries to guess the best task with which to edit it, either an existing task or creating a new window for a new task. The document can request a task by setting the ``last_task_id`` attribute to the desired task_id. (The task_id is the string found in the FrameworkTask.id trait; for ``Omnivore8bit`` it's loaded from the pane_layout file because the full task_id will have a version number.) Once the task is determined, it calls Task.new(document) to show the document in a task window.
 
 Each task can load documents differently if required, but normally the base FrameworkTask will call editor.init_extra_metadata(document) to set up any extra metadata, and then calls editor.view_document(document) to start the process of actually showing the document on screen.
 
