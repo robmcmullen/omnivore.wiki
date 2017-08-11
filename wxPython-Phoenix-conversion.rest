@@ -24,3 +24,41 @@ GetUniChar
 +        char = evt.GetUnicodeKey()
 ```
 
+GetClientSizeTuple
+==================
+doesn't exist in wx4. Use ``GetClientSize``
+
+Sizer.Remove()
+==============
+```
+    self.box.Remove(self.emulator_panel)
+TypeError: Sizer.Remove(): arguments did not match any overloaded call:
+```
+In this case I was removing one to add another, so there is a better call to use: `Sizer.Replace <https://wxpython.org/Phoenix/docs/html/wx.Sizer.html?highlight=sizer.remove#wx.Sizer.Replace>`_
+
+
+OpenGL
+=============
+Using OpenGL (either Legacy or GLSL) in ``wxatari.py``, *sometimes* segfaults (or really bus errors) with messages like this:
+```
+14:05:49: Debug: Unsupported OpenGL attribute 1079533712
+14:05:49: Debug: Unsupported OpenGL attribute 32749
+14:05:49: Debug: Unsupported OpenGL attribute 1079533712
+14:05:49: Debug: Unsupported OpenGL attribute 32749
+14:05:49: Debug: Unsupported OpenGL attribute 1079533712
+14:05:49: Debug: Unsupported OpenGL attribute 32749
+14:05:49: Debug: Unsupported OpenGL attribute 81
+Bus error
+```
+or
+```
+14:52:05: Debug: Unsupported OpenGL attribute 892162192
+14:52:05: Debug: Unsupported OpenGL attribute 32539
+14:52:05: Debug: Unsupported OpenGL attribute 892162192
+14:52:05: Debug: Unsupported OpenGL attribute 32539
+14:52:05: Debug: Unsupported OpenGL attribute 892162192
+14:52:05: Debug: Unsupported OpenGL attribute 32539
+14:52:05: Debug: Unsupported OpenGL attribute 33
+Bus error
+```
+The numbers can vary.
