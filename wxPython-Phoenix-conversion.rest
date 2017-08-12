@@ -2,31 +2,45 @@
 Notes for converting to wxPython 4 (Phoenix)
 ============================================
 
-Old style menu append
-=====================
-```
-        item = FileMenu.Append(wx.ID_ANY, text = "&Open")
-        self.Bind(wx.EVT_MENU, self.OnOpen, item)
-```
-from ~/src/produces
-```
-TypeError: Menu.Append(): arguments did not match any overloaded call:
-  overload 1: 'text' is not a valid keyword argument
-  overload 2: 'text' is not a valid keyword argument
-  overload 3: argument 1 has unexpected type 'StandardID'
-```
-fixed by removing the `text =` keyword.
+Simple Method Name Changes
+============================
+``wx.EmptyIcon`` -> ``wx.Icon``
 
-GetUniChar
-==========
-```
--        char = evt.GetUniChar()
-+        char = evt.GetUnicodeKey()
-```
+``wx.EmptyBitmap`` -> ``wx.Bitmap``
 
-GetClientSizeTuple
-==================
-doesn't exist in wx4. Use ``GetClientSize``
+``wx.EmptyImage`` -> ``wx.Image``
+
+``wx.ImageFromBitmap`` -> ``wx.ImageBitmap``
+
+``AppendMenu`` -> ``Append``
+
+``SetToolTipString`` -> ``SetToolTip``
+
+``wx.SystemSettings_`` -> `` wx.SystemSettings.``
+
+``GetPositionTuple()`` -> ``GetPosition().Get()``
+
+``GetClientSizeTuple()`` -> ``GetClientSize().Get()``
+
+``GetVirtualSizeTuple()`` -> ``GetVirtualSize().Get()``
+
+``DrawRectangleRect`` -> ``DrawRectangle``
+
+``SetClippingRect`` -> ``SetClippingRegion``
+
+``GetUniChar`` -> ``GetUnicodeKey``
+
+``ClientToScreenXY`` -> ``ClientToScreen``
+
+``ImageFromStream`` -> ``ImageStream``
+
+``SetDimensions`` -> ``SetSize``
+
+Constants
+=========
+``wx.OPEN`` -> ``wx.FD_OPEN``
+
+
 
 Sizer.Remove()
 ==============
@@ -36,6 +50,14 @@ TypeError: Sizer.Remove(): arguments did not match any overloaded call:
 ```
 In this case I was removing one to add another, so there is a better call to use: `Sizer.Replace <https://wxpython.org/Phoenix/docs/html/wx.Sizer.html?highlight=sizer.remove#wx.Sizer.Replace>`_
 
+wx.adv
+======
+Several controls that used to live in separate wx packages have been moved to ``wx.adv``, so instead of the following:
+
+```
+wx.combo
+```
+use ``wx.adv``
 
 OpenGL
 =============
