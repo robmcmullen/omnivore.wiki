@@ -12,6 +12,12 @@ Simple Method Name Changes
 
 ``wx.ImageFromBitmap`` -> ``wx.ImageBitmap``
 
+``ImageFromStream`` -> ``Image``
+
+``CursorFromImage`` -> ``Cursor``
+
+``StockCursor`` -> ``Cursor``
+
 ``AppendMenu`` -> ``Append``
 
 ``SetToolTipString`` -> ``SetToolTip``
@@ -32,9 +38,11 @@ Simple Method Name Changes
 
 ``ClientToScreenXY`` -> ``ClientToScreen``
 
-``ImageFromStream`` -> ``ImageStream``
-
 ``SetDimensions`` -> ``SetSize``
+
+``SetBestSize`` -> ``SetInitialSize``
+
+``SetOptionInt`` -> ``SetOption``
 
 Constants
 =========
@@ -84,3 +92,37 @@ or
 Bus error
 ```
 The numbers can vary.
+
+HtmlWindow
+==========
+With 4.0b2, this is segfaulting when run with ``omnivore run.py``, i.e. without an initial file to load. It fails in:
+``` 
+Breakpoint 2, wxHtmlWinParser::wxHtmlWinParser (this=0x2115e50, wndIface=0x21156c0) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/html/winpars.cpp:78
+78          wxList::compatibility_iterator node = m_Modules.GetFirst();
+(gdb) n
+79          while (node)
+(gdb) 
+81              wxHtmlTagsModule *mod = (wxHtmlTagsModule*) node->GetData();
+(gdb) 
+82              mod->FillHandlersTable(this);
+(gdb) print mod
+$12 = (wxHtmlTagsModule *) 0x1111740
+(gdb) n
+83              node = node->GetNext();
+
+    <<<<repeat this ten or so times, and then>>>>
+
+(gdb) 
+79          while (node)
+(gdb) 
+81              wxHtmlTagsModule *mod = (wxHtmlTagsModule*) node->GetData();
+(gdb) 
+82              mod->FillHandlersTable(this);
+(gdb) print mod
+$13 = (wxHtmlTagsModule *) 0x1109b50
+(gdb) n
+
+Program received signal SIGSEGV, Segmentation fault.
+0x0000000000000000 in ?? ()
+(gdb) 
+```
