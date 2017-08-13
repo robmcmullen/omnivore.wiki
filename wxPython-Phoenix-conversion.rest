@@ -127,3 +127,12 @@ Program received signal SIGSEGV, Segmentation fault.
 (gdb) 
 ```
 saved a stash at 0170cb0b on hammer.
+
+wx.App.FilterEvent
+==================
+In classic you had to call ``app.SetCallFilterEvent(True)`` to use the FilterEvent mothod, but in phoenix it seems to be active by default. So I had to rename the filter in my App subclass and do (essentially) this:
+```
+     if want_filter_event:
+-        _app.SetCallFilterEvent(True)
++        _app.FilterEvent = _app.FilterEventMouseWheel
+```
