@@ -44,6 +44,8 @@ Simple Method Name Changes
 
 ``SetOptionInt`` -> ``SetOption``
 
+``wx.AboutDialog`` -> ``wx.adv.AboutDialog``
+
 Constants
 =========
 ``wx.OPEN`` -> ``wx.FD_OPEN``
