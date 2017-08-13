@@ -126,4 +126,4 @@ Program received signal SIGSEGV, Segmentation fault.
 0x0000000000000000 in ?? ()
 (gdb) 
 ```
-saved a stash at c9c59cb51 on hammer.
+saved a stash at 0170cb0b on hammer.
