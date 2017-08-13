@@ -2,6 +2,15 @@
 Notes for converting to wxPython 4 (Phoenix)
 ============================================
 
+Building from git
+=================
+
+* use gtk 3; gtk2 is being phased out, so need ``libgtk-3-dev``. If both gtk2 and gtk3 are installed, it will by default pick up gtk2, so either remove ``libgtk2.0-dev`` or use ``--gtk3`` during the build.
+* in addition to the requirements in the readme, I needed to install ``libpng-dev``, ``libwebkit2-dev``
+
+Build with ``python build.py build --debug --gtk3`` and when the build is complete, use ``python build.py install``
+
+
 Simple Method Name Changes
 ============================
 ``wx.EmptyIcon`` -> ``wx.Icon``
