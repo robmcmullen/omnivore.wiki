@@ -147,3 +147,7 @@ In classic you had to call ``app.SetCallFilterEvent(True)`` to use the FilterEve
 -        _app.SetCallFilterEvent(True)
 +        _app.FilterEvent = _app.FilterEventMouseWheel
 ```
+
+AUI changes
+===========
+According to the `mailing list <https://groups.google.com/d/msg/wxpython-dev/AeOlpRZCrLw/62uOE4UlBQAJ>`_, you need to call aui.UnInit() on exit. I haven't noticed the lack of this leading to a crash, but some said it did crash on Phoenix without it.
