@@ -31,7 +31,7 @@ Simple Method Name Changes
 
 ``SetToolTipString`` -> ``SetToolTip``
 
-``wx.SystemSettings_`` -> `` wx.SystemSettings.``
+``wx.SystemSettings_`` -> ``wx.SystemSettings.``
 
 ``GetPositionTuple()`` -> ``GetPosition().Get()``
 
@@ -137,6 +137,17 @@ Program received signal SIGSEGV, Segmentation fault.
 0x0000000000000000 in ?? ()
 (gdb) 
 ```
+traceback:
+```
+#0  0x00007fffcbdb88a2 in wxHtmlWinParser::wxHtmlWinParser (this=0x21155e0, wndIface=0x2114e50) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/html/winpars.cpp:82
+#1  0x00007fffcbd94c19 in wxHtmlWindow::Init (this=0x2114b50) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/html/htmlwin.cpp:313
+#2  0x00007fffd02da467 in wxHtmlWindow::wxHtmlWindow (this=0x2114b50, parent=0x202ed90, id=-1, pos=..., size=..., style=0, name=...)
+    at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/include/wx/html/htmlwin.h:250
+#3  0x00007fffd02cdc63 in sipwxHtmlWindow::sipwxHtmlWindow (this=0x2114b50, parent=0x202ed90, id=-1, pos=..., size=..., style=0, name=...)
+    at ../../../sip/cpp/sip_htmlwxHtmlWindow.cpp:176
+#4  0x00007fffd02d986f in init_type_wxHtmlWindow (sipSelf=0x7fffc3a2f3e0, sipArgs=, sipKwds=, sipUnused=0x0, sipOwner=0x7fffffffabd0, sipParseErr=0x7fffffffabf0)
+    at ../../../sip/cpp/sip_htmlwxHtmlWindow.cpp:4581
+```
 saved a stash at 0170cb0b on hammer.
 
 wx.App.FilterEvent
@@ -151,3 +162,39 @@ In classic you had to call ``app.SetCallFilterEvent(True)`` to use the FilterEve
 AUI changes
 ===========
 According to the `mailing list <https://groups.google.com/d/msg/wxpython-dev/AeOlpRZCrLw/62uOE4UlBQAJ>`_, you need to call aui.UnInit() on exit. I haven't noticed the lack of this leading to a crash, but some said it did crash on Phoenix without it.
+
+Debug: Adding duplicate image handler
+=====================================
+I'm getting a bunch of messages for pretty much all image formats:
+```
+21:59:05: Debug: Adding duplicate image handler for 'Windows bitmap file'
+```
+which is from ``/ext/wxWidgets/src/common/image.cpp:2793``. The AddHandler sequence has at least 3 different tracebacks: #1:
+```
+#0  wxImage::AddHandler (handler=0xc243e0) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/image.cpp:2793
+#1  0x00007ffff1c2b534 in wxInitAllImageHandlers () at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/imagall.cpp:30
+Python Exception <class 'gdb.error'> There is no member named ma_mask.: 
+#2  0x00007fffdd745f34 in wxPyCoreModuleInject (moduleDict=) at ../../../sip/cpp/sip_corecmodule.cpp:7766
+#3  0x00007fffdd76049e in init_core () at ../../../sip/cpp/sip_corecmodule.cpp:18475
+```
+#2:
+```
+#0  wxImage::AddHandler (handler=0x11095f0) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/image.cpp:2793
+#1  0x00007ffff1c42270 in wxImage::InitStandardHandlers () at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/image.cpp:2900
+#2  0x00007ffff1c47a17 in wxImageModule::OnInit (this=0x1107e50) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/image.cpp:3654
+#3  0x00007fffef01718f in wxModule::DoInitializeModule(wxModule*, wxModuleList&) () from /noaa/virtualenv/maproom/lib/libwx_baseu-3.0.so.0
+#4  0x00007fffef0192dc in wxModule::InitializeModules() () from /noaa/virtualenv/maproom/lib/libwx_baseu-3.0.so.0
+#5  0x00007fffeeff74fa in wxEntryStart(int&, wchar_t**) () from /noaa/virtualenv/maproom/lib/libwx_baseu-3.0.so.0
+#6  0x00007fffeeff80be in wxEntryStart(int&, char**) () from /noaa/virtualenv/maproom/lib/libwx_baseu-3.0.so.0
+#7  0x00007fffddab5fc5 in wxPyApp::_BootstrapApp (this=0x10a30f0) at ../../../sip/cpp/sip_corewxPyApp.cpp:254
+Python Exception <class 'gdb.error'> There is no member named ma_mask.: 
+#8  0x00007fffddaba0ab in meth_wxPyApp__BootstrapApp (sipSelf=, sipArgs=()) at ../../../sip/cpp/sip_corewxPyApp.cpp:2039
+```
+#3, and where the message comes from:
+```
+#0  wxImage::AddHandler (handler=0x1a66000) at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/image.cpp:2793
+#1  0x00007ffff1c2b534 in wxInitAllImageHandlers () at /data/virtualenv/wx4/src/Phoenix/ext/wxWidgets/src/common/imagall.cpp:30
+#2  0x00007fffdd7456c3 in i_wxPyReinitializeModules () at ../../../sip/cpp/sip_corecmodule.cpp:7472
+#3  0x00007fffc9c1a415 in wxPyReinitializeModules () at /data/virtualenv/wx4/src/Phoenix/src/wxpy_api.h:274
+#4  0x00007fffc9c17671 in init_adv () at ../../../sip/cpp/sip_advcmodule.cpp:2720
+```
