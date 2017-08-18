@@ -59,7 +59,20 @@ Constants
 =========
 ``wx.OPEN`` -> ``wx.FD_OPEN``
 
-
+Old style menu append
+=====================
+```
+      item = FileMenu.Append(wx.ID_ANY, text = "&Open")
+      self.Bind(wx.EVT_MENU, self.OnOpen, item)
+```
+produces
+```
+TypeError: Menu.Append(): arguments did not match any overloaded call:
+  overload 1: 'text' is not a valid keyword argument
+  overload 2: 'text' is not a valid keyword argument
+  overload 3: argument 1 has unexpected type 'StandardID'
+```
+fixed by removing the text = keyword.
 
 Sizer.Remove()
 ==============
