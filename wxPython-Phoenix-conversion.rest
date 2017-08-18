@@ -133,3 +133,7 @@ DataObject and Clipboard
 ``DataObject``s now return memoryview objects in their GetData methods, so have to add ``tobytes()`` in order to use the remainder of the code in the wxPython classic style.
 
 ``GetDataSize`` now seems to be a private method, so currently I'm resorting to knowing the data object type, in my case text, and using ``GetTextLength``
+
+Colo[u]rs
+=========
+Colors now return an alpha by default, so ``r, g, b = color.Get()`` needs to be changed to ``r, g, b, a = color.Get()``
