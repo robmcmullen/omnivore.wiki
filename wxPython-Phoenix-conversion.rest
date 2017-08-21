@@ -74,13 +74,15 @@ TypeError: Menu.Append(): arguments did not match any overloaded call:
 ```
 fixed by removing the text = keyword.
 
-Sizer.Remove()
-==============
+Sizers
+======
 ```
     self.box.Remove(self.emulator_panel)
 TypeError: Sizer.Remove(): arguments did not match any overloaded call:
 ```
 In this case I was removing one to add another, so there is a better call to use: `Sizer.Replace <https://wxpython.org/Phoenix/docs/html/wx.Sizer.html?highlight=sizer.remove#wx.Sizer.Replace>`_
+
+* ``DeleteWindows`` -> ``Clear(True)``
 
 wx.adv
 ======
