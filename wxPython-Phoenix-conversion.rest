@@ -13,47 +13,29 @@ Build with ``python build.py build --debug --gtk3`` and when the build is comple
 
 Simple Method Name Changes
 ============================
-``wx.EmptyIcon`` -> ``wx.Icon``
 
-``wx.EmptyBitmap`` -> ``wx.Bitmap``
-
-``wx.EmptyImage`` -> ``wx.Image``
-
-``wx.ImageFromBitmap`` -> ``wx.ImageBitmap``
-
-``ImageFromStream`` -> ``Image``
-
-``CursorFromImage`` -> ``Cursor``
-
-``StockCursor`` -> ``Cursor``
-
-``AppendMenu`` -> ``Append``
-
-``SetToolTipString`` -> ``SetToolTip``
-
-``wx.SystemSettings_`` -> ``wx.SystemSettings.``
-
-``GetPositionTuple()`` -> ``GetPosition().Get()``
-
-``GetClientSizeTuple()`` -> ``GetClientSize().Get()``
-
-``GetVirtualSizeTuple()`` -> ``GetVirtualSize().Get()``
-
-``DrawRectangleRect`` -> ``DrawRectangle``
-
-``SetClippingRect`` -> ``SetClippingRegion``
-
-``GetUniChar`` -> ``GetUnicodeKey``
-
-``ClientToScreenXY`` -> ``ClientToScreen``
-
-``SetDimensions`` -> ``SetSize``
-
-``SetBestSize`` -> ``SetInitialSize``
-
-``SetOptionInt`` -> ``SetOption``
-
-``wx.AboutDialog`` -> ``wx.adv.AboutDialog``
+* ``AppendMenu`` -> ``Append``
+* ``ClientToScreenXY`` -> ``ClientToScreen``
+* ``CursorFromImage`` -> ``Cursor``
+* ``DrawRectangleRect`` -> ``DrawRectangle``
+* ``GetClientSizeTuple()`` -> ``GetClientSize().Get()``
+* ``GetPositionTuple()`` -> ``GetPosition().Get()``
+* ``GetUniChar`` -> ``GetUnicodeKey``
+* ``GetVirtualSizeTuple()`` -> ``GetVirtualSize().Get()``
+* ``SetBestSize`` -> ``SetInitialSize``
+* ``SetClippingRect`` -> ``SetClippingRegion``
+* ``SetDimensions`` -> ``SetSize``
+* ``SetOptionInt`` -> ``SetOption``
+* ``SetToolTipString`` -> ``SetToolTip``
+* ``StockCursor`` -> ``Cursor``
+* ``wx.AboutDialog`` -> ``wx.adv.AboutDialog``
+* ``wx.BitmapFromImage`` -> ``wx.Bitmap``
+* ``wx.EmptyBitmap`` -> ``wx.Bitmap``
+* ``wx.EmptyIcon`` -> ``wx.Icon``
+* ``wx.EmptyImage`` -> ``wx.Image``
+* ``wx.ImageFromBitmap`` -> ``wx.ImageBitmap``
+* ``wx.ImageFromStream`` -> ``wx.Image``
+* ``wx.SystemSettings_`` -> ``wx.SystemSettings.``
 
 Constants
 =========
