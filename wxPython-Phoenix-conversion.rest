@@ -22,6 +22,7 @@ Simple Method Name Changes
 * ``GetPositionTuple()`` -> ``GetPosition().Get()``
 * ``GetUniChar`` -> ``GetUnicodeKey``
 * ``GetVirtualSizeTuple()`` -> ``GetVirtualSize().Get()``
+* ``OffsetXY`` -> ``Offset``
 * ``SetBestSize`` -> ``SetInitialSize``
 * ``SetClippingRect`` -> ``SetClippingRegion``
 * ``SetDimensions`` -> ``SetSize``
