@@ -1,0 +1,29 @@
+Pyfilesystem2 is a complete rewrite of pyfilesystem, so there are incompatible changes that must be addressed.
+
+Places that used pyfilesystem in ``omnivore/omnivore``:
+
+```
+framework/actions.py:5:import fs
+framework/application.py:9:import fs
+framework/document.py:7:import fs
+framework/editor.py:7:import fs
+framework/filesystem.py:11:import fs
+framework/document.py:8:from fs.opener import opener
+framework/editor.py:5:from fs.opener import opener
+framework/filesystem.py:8:from fs.opener import Opener, OpenerRegistry, _FSClosingFile, opener, fsopen
+framework/filesystem.py:9:from fs.base import FS
+framework/filesystem.py:10:from fs.path import normpath
+framework/filesystem.py:169:            from fs.memoryfs import MemoryFS
+utils/file_guess.py:5:from fs.opener import opener, fsopen
+utils/file_guess.py:6:from fs.errors import FSError
+```
+
+Errors
+======
+
+The import of ``fs.errors`` doesn't need to change; the base class for errors is still fs.errors.FSError
+
+Opener
+======
+
+Openers used to be called by 
