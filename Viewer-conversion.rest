@@ -1,0 +1,17 @@
+Converting from a bunch of separate editing modes to a single editing mode called ByteEdit that supports an arbitrary layout of viewers/editors. As a prerequisite, trait events are needed to be able to update any viewers that are linked together, because there will be some various number of them. That's what trait events are for, to keep from having to loop over lists of things for callback/message passing purposes. Traits does that for you.
+
+So, this is also a conversion from mix of wx events and flag processing to all flag processing when the UI needs updating.
+
+Instead of ByteEdit being the base for the viewers, it's now LinkedBase. The ByteEdit instance can contain any number of LinkedBases. Every viewer points to a linked base, so only the viewers that use a particular linked base will scroll when one of them is scrolled.
+
+Selection is handled in ByteEdit, so there is only one selection. Different LinkedBases may show the highlight differently, depending on the underlying structure of the segments. The selection will be transformed among segments to show how the raw data is selected.
+
+As a simplification, a ByteEdit instance can't be changed to use a different Document. Once it's created, it's stuck to that Document forever. If you need to look at another Document, create a new ByteEdit window.
+
+Converted Hex first:
+
+* most places, **editor** becomes **linked_base**
+* depending on the refactoring, **editor** might actually need to point to the editor, so that's **linked_base.editor**
+* directly storing **task** is no longer needed; a reference is available through **linked_base.editor.task**
+
+
