@@ -13,5 +13,7 @@ Converted Hex first:
 * most places, **editor** becomes **linked_base**
 * depending on the refactoring, **editor** might actually need to point to the editor, so that's **linked_base.editor**
 * directly storing **task** is no longer needed; a reference is available through **linked_base.editor.task**
+* **machine** has moved from **editor** to **linked_base**
+* **segment** has moved from **editor** to **linked_base**
 
 
