@@ -16,4 +16,4 @@ Converted Hex first:
 * **machine** has moved from **editor** to **linked_base**
 * **segment** has moved from **editor** to **linked_base**
 
-
+Viewers have a control that is attached to a linked_base, and that control is guaranteed not to ever changed its linked_base. If for some reason a linked base needs to be changed, you instead have to create a new viewer.
