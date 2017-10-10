@@ -135,3 +135,7 @@ A ``DataObject`` now returns a memoryview object in its GetData methods, so have
 Colo[u]rs
 =========
 Colors now return an alpha by default, so ``r, g, b = color.Get()`` needs to be changed to ``r, g, b, a = color.Get()``
+
+ComboPopup
+==========
+Prior to wx4, the combo popup was used as a mixin class with whatever control was going to appear in the popup. This is `not available in phoenix <https://wxpython.org/Phoenix/docs/html/MigrationGuide.html#multiple-inheritance>`_, so the contained control must be implemented as an attribute of the wx.ComboPopup instance.
