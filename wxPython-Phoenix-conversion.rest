@@ -104,10 +104,9 @@ The numbers can vary.
 
 HtmlWindow
 ==========
-There is a bug affecting `wxpTags <https://github.com/wxWidgets/Phoenix/issues/468>`_ that causes a segfault when trying to show an HtmlWindow. The workaround for now is to comment out the line at the bottom of ``site-packages/wx/lib/wxpTag.py`` so that reads:
-```
-#wx.html.HtmlWinParser_AddTagHandler(wxpTagHandler)
-```
+Fixed in wxPython 4.0.0b2
+
+    There is a bug affecting `wxpTags <https://github.com/wxWidgets/Phoenix/issues/468>`_ that causes a segfault when trying to show an HtmlWindow. The workaround for now is to comment out the line at the bottom of ``site-packages/wx/lib/wxpTag.py`` so that reads: ``#wx.html.HtmlWinParser_AddTagHandler(wxpTagHandler)``
 
 wx.App.FilterEvent
 ==================
