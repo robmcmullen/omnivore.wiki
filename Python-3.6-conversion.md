@@ -41,3 +41,6 @@ There are a lot of places where stuff in python2 returns a list but in python3 r
 ```
 when in this case it really doesn't need to be and could be left as ``for k,x in pairs.items()``. Fortunately, this is easy to search for: ``in list`` will identify the set of replacements to consider.
 
+# ord
+
+The uses of ord were typically to get a numeric equivalent of a text character, and in py3 Omnivore mostly operates on bytes. Most of the uses of ord can be simply removed.
