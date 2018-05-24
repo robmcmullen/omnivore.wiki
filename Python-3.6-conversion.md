@@ -44,3 +44,8 @@ when in this case it really doesn't need to be and could be left as ``for k,x in
 # ord
 
 The uses of ord were typically to get a numeric equivalent of a text character, and in py3 Omnivore mostly operates on bytes. Most of the uses of ord can be simply removed.
+
+# traceback.format_exc
+
+In py3, format_exc doesn't take an exception as the argument; it looks at the global variable sys.last_traceback
+
