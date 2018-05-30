@@ -8,6 +8,7 @@ Here's the stuff that 2to3 didn't handle or handled using assumptions that don't
 
 * ``StringIO.StringIO`` -> ``io.BytesIO`` _probably; most of my use of StringIO was for raw bytes, not strings of text_
 * ``cStringIO.StringIO`` -> ``io.BytesIO`` as above
+* ``__next__`` -> ``next`` which 2to3 doesn't seem to catch all the time?
 
 # urllib2
 
