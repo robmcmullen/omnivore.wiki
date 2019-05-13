@@ -30,7 +30,7 @@ Here's the stuff that 2to3 didn't handle or handled using assumptions that don't
 
 # TypeError: 'float' object cannot be interpreted as an integer
 
-Stuff doesn't seem to be automatically cast to an integer in some spaces, like the ``range`` command. Have to use the new ``\\`` operator where an int result is expected. (Or convert to an int explicitly, I suppose)
+Stuff doesn't seem to be automatically cast to an integer in some spaces, like the ``range`` command. Have to use the new ``//`` operator where an int result is expected. (Or convert to an int explicitly, I suppose)
 
 # lists to iterators
 
