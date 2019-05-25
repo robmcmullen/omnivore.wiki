@@ -26,3 +26,6 @@ cd /fast/src/wxPython-4.0.6
 python build.py --prefix=/fast/debug/py36 --python=/fast/debug/py36/bin/python3 --debug build
 python build.py install
 ```
+## Using GDB
+
+There's some good example stuff on the [Gentoo Wiki](https://wiki.gentoo.org/wiki/Debugging_with_GDB)
